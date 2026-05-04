@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background: 240 6% 5%;
+    --foreground: 60 9% 95%;
+    --card: 240 5% 9%;
+    --card-foreground: 60 9% 95%;
+    --popover: 240 5% 9%;
+    --popover-foreground: 60 9% 95%;
+    --primary: 43 96% 48%;
+    --primary-foreground: 240 10% 4%;
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 60 9% 95%;
+    --muted: 240 5% 14%;
+    --muted-foreground: 240 5% 64%;
+    --accent: 18 95% 58%;
+    --accent-foreground: 240 10% 4%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 60 9% 95% / 0.1;
+    --input: 240 5% 14%;
+    --ring: 43 96% 48%;
+    --radius: 0.125rem;
+}
+
+* {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #0A0A0A;
+    color: #ffffff;
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* Font utilities */
+.font-display {
+    font-family: "Bebas Neue", "Oswald", sans-serif;
+    letter-spacing: 0.01em;
+}
+
+.font-heading {
+    font-family: "Oswald", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.font-body {
+    font-family: "Manrope", sans-serif;
+}
+
+/* Selection */
+::selection {
+    background: #F5B800;
+    color: #0B0B0D;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0B0D;
+}
+::-webkit-scrollbar-thumb {
+    background: #F5B800;
+    border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #E0A500;
+}
+
+/* WhatsApp pulse */
+@keyframes wa-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+
+.wa-pulse-ring {
+    animation: wa-pulse 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Fade up */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-up {
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Slow zoom for hero bg */
+@keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+.slow-zoom {
+    animation: slowZoom 18s ease-in-out infinite alternate;
+}
+
+/* Marquee */
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+    animation: marquee 30s linear infinite;
+}
+
+/* Diagonal stripe accent */
+.stripe-red::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        transparent 0%,
+        transparent 49.5%,
+        rgba(245, 184, 0, 0.6) 49.5%,
+        rgba(245, 184, 0, 0.6) 50.5%,
+        transparent 50.5%
+    );
+    pointer-events: none;
+}
+
+/* Hover image card grayscale -> color */
+.gray-on-hover {
+    filter: grayscale(1) contrast(1.05);
+    transition:
+        filter 0.6s ease,
+        transform 0.6s ease;
+}
+.gray-on-hover:hover {
+    filter: grayscale(0) contrast(1);
+    transform: scale(1.03);
+}
+
+/* Section divider line */
+.divider-red {
+    width: 64px;
+    height: 4px;
+    background: #F5B800;
+    display: inline-block;
+}
+
+/* Input override (used in form) */
+.gym-input {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    padding: 14px 16px;
+    width: 100%;
+    border-radius: 2px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    font-family: "Manrope", sans-serif;
+}
+.gym-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+.gym-input:focus {
+    outline: none;
+    border-color: #F5B800;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* CTA button */
+.cta-red {
+    background: #F5B800;
+    color: #0B0B0D;
+    font-family: "Oswald", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 16px 32px;
+    border-radius: 2px;
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    border: 1px solid #F5B800;
+    cursor: pointer;
+}
+.cta-red:hover {
+    background: #FFCC1F;
+    border-color: #FFCC1F;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -10px rgba(245, 184, 0, 0.55);
+}
+
+.cta-outline {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-family: "Oswald", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 16px 32px;
+    border-radius: 2px;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+.cta-outline:hover {
+    border-color: #F5B800;
+    background: rgba(245, 184, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Stagger fade utility */
+.stagger > * {
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.18s; }
+.stagger > *:nth-child(3) { animation-delay: 0.32s; }
+.stagger > *:nth-child(4) { animation-delay: 0.46s; }
+.stagger > *:nth-child(5) { animation-delay: 0.6s; }
